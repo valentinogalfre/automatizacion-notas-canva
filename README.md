@@ -122,3 +122,19 @@ Subir las imágenes generadas a Instagram + Facebook con descripción auto-gener
 - `src/facebook.mjs` (Graph API)
 - Flag `--publicar` en `procesar.mjs`
 - Setup de Meta Business + Long-lived token
+
+## Flujo de trabajo
+
+| Rama | Environment (GitHub) | Uso |
+|---|---|---|
+| `develop` (default) | `staging` | Integración: acá entran fixes y features, por PR o push directo. |
+| `main` | `production` | Producción: solo recibe merges desde `develop`. |
+
+CI (`.github/workflows/ci.yml`) corre en cada push a `develop`/`main` y en cada PR. Para reproducirlo local:
+
+```bash
+npm ci
+for f in bin/*.mjs src/*.mjs; do node --check "$f"; done
+```
+
+**Promover a producción:** PR `develop → main` (o `git checkout main && git merge --ff-only develop && git push`).
